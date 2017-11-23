@@ -1,0 +1,30 @@
+== Comments on previous Neural networks used ==
+=== HyperGAN ===
+The climbs from this network were not good.
+
+My best guess at the reason why HyperGAN climbs were not good is;
+* Not enough training data.
+When compressed the true amount of data in the dataset is probably something around 200kB.
+For deep learning on images I think that's probably not enough.
+* Poor constraints on climb structure. I should have found a way to make pixels only on or off.
+* Climbs have a sequential nature (moves are done one after the other and the holds are used in a certain order).
+The sequential nature of the problem is not handled by this type of network.
+* Decision boundary for whether to include pixels (representing holds) which were gray instead of white was arbitrary, and it did affect the climbs. This could have been tuned.
+
+=== Character Based LSTM ===
+The climbs from the LSTM were good on the whole, but there is some room for improvement. Also the network does not see some aspects of the problem in the right way.
+
+The failings with this method are;
+* Holds are encoded using 2 characters (a character for row and a character for column).
+Because the LSTM generates one character at a time it means that the column is chosen before the row.
+In other words whenever the network chooses the row of a hold it is already constrained to a column.
+I think this constraint is un-natural and negatively influences the creation process.
+* This LSTM views all the climbs in the dataset as one long string, and does not have a separation (on an algorithm level) between climbs.
+Instead a separator character is used. Whilst the network could learn to produce the separator character it meant that the short term memory in the network of the last climb affected the current climb which is being generated.
+* This treats columns as categorical data, and does not understand the numerical relationship between column numbers.
+eg. It does not know that col 1 is near col 2 but far from col 8, this is a learned property.
+
+== Goals for future neural networks ==
+* Treat holds as a single unit.
+* Treat the climbs as separate.
+* Deal with variable length climbs.
