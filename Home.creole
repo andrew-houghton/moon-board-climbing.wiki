@@ -1,6 +1,7 @@
-= Generating rock climbs for the Moon Board =
+== Wiki Page List ==
 
-Using Neural Networks to generate new rock climbs for the moon board.
+* [[Home (this page)|Home]]
+* [[LSTM-and-HyperGAN-reflection]]
 
 == Details ==
 
@@ -10,9 +11,13 @@ In order to collect the training dataset a small python script to send POST requ
 This collected 13000 climbs as json objects.
 These were processed and converted into .png files and strings before they were sent to the neural networks for training.
 
-**Example Climb:**
+**Example Climb String:**
 
 {{{KeGhFjIlHpKr______________2}}}
+
+**Example Climb Image:**
+
+{{https://i.imgur.com/F1tvRxs.png}}
 
 == Training Models ==
 
@@ -24,7 +29,7 @@ To train the model run the command
 
 {{{python train.py --data_dir data/climbs/}}}
 
-You can view training progress by launching tensorboard and visiting the [TensorBoard Dashboard](http://localhost:6006/).
+You can view training progress by launching tensorboard and visiting the [[TensorBoard Dashboard|http://localhost:6006/]].
 
 {{{tensorboard --logdir=./logs/}}}
 
